@@ -1,0 +1,25 @@
+name: Security (soak)
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  security-events: write
+  actions: read
+  id-token: write
+  packages: read
+
+jobs:
+  security:
+    uses: virangdoshi/scankit/.github/workflows/reusable-security-full.yml@3cedcb4830bdaf09c99bb543ce59a747b3063885
+    with:
+      profile: soak
+      selection-mode: detected
+      fail-on-severity: NONE
+      pr-report-mode: both
+      results-publish-mode: none

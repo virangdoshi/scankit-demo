@@ -1,0 +1,25 @@
+name: Security (gate)
+
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [labeled]
+
+permissions:
+  contents: write
+  pull-requests: write
+  security-events: write
+  actions: read
+  id-token: write
+  packages: read
+
+jobs:
+  security:
+    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'run-security-gate'
+    uses: virangdoshi/scankit/.github/workflows/reusable-security-full.yml@3cedcb4830bdaf09c99bb543ce59a747b3063885
+    with:
+      profile: minimal
+      selection-mode: detected
+      fail-on-severity: HIGH
+      pr-report-mode: comment
+      results-publish-mode: none
